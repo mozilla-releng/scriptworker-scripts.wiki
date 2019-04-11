@@ -49,8 +49,7 @@ work_dir: /tmp/work
 # manually, or you may have leftover artifacts from previous runs.
 artifact_dir: /tmp/artifacts
 
-# Unused currently.
-taskcluster_scope_prefixes: ["project:releng:signing:"]
+taskcluster_scope_prefix: "project:releng:signing:"
 
 # Debug logging?
 verbose: true
@@ -116,8 +115,8 @@ minus comments:
     # The schema requires this, but we don't care what's in it at the script level
     "dependencies": ["a"],
 
-    # The schema requires this, but we don't care what's in it at the script level yet
-    "scopes": ["b"],
+    # We require a single valid `cert` signing scope
+    "scopes": ["project:releng:signing:cert:dep-signing"],
     "payload": {
 
         # The taskId/path combinations are the apps we will sign/notarize/pkg
