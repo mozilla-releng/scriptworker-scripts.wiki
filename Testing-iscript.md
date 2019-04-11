@@ -77,6 +77,13 @@ mac_config:
         # base of the notarization bundle id. We add some dots, TASK_ID, and timestamp
         base_bundle_id: org.mozilla.firefox_dep
 
+        # supported behaviors. we can use this to prevent, say, notarization in dep or tb
+        supported_behaviors:
+            - mac_sign
+            - mac_sign_and_pkg
+            - mac_pkg
+            - mac_notarize
+
         # app signing identity
         identity: ...
 
