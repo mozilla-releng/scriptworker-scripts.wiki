@@ -82,6 +82,9 @@ mac_config:
             - mac_pkg
             - mac_notarize
 
+        # sign with entitlements file? we'll want to set this to `False` for dep once we're done testing
+        sign_with_entitlements: true
+
         # app signing identity
         identity: ...
 
