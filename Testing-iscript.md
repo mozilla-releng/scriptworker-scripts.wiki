@@ -56,6 +56,10 @@ verbose: true
 # upstreamArtifacts, then we only notarize len(local_notarization_accounts) at a time.
 local_notarization_accounts: ["account1"]
 
+# Limit async concurrency to this number, in places where we're using a semaphore.
+# We should make sure we're actually saving time with this.
+concurrency_limit: 2
+
 # mac_config, as opposed to a future ios_config
 mac_config:
 
