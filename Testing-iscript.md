@@ -60,6 +60,9 @@ local_notarization_accounts: ["account1"]
 # We should make sure we're actually saving time with this.
 concurrency_limit: 2
 
+# To extract dmgs. We should use Keka.app's 7z cli tool
+7z: path/to/7z
+
 # mac_config, as opposed to a future ios_config
 mac_config:
 
