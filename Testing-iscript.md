@@ -153,7 +153,7 @@ minus comments:
         }],
 
         # to be implemented
-        "entitlementsUrl": "",
+        "entitlements-url": "",
 
         # this can be one of:
         # mac_notarize: sign, notarize app, create and sign pkg
@@ -169,10 +169,9 @@ minus comments:
 
 The artifact dir will contain artifacts after a successful run of iscript.
 
-The work dir will need to be prepopulated with  a `task.json` and cot artifacts, which match the `task.json`'s `upstreamArtifacts`. In addition, we need a `browser.entitlements.txt` that is a sibling of the work directory (since work/ is nuked, and we need this file to persist across runs until we have an in-tree solution.)
+The work dir will need to be prepopulated with  a `task.json` and cot artifacts, which match the `task.json`'s `upstreamArtifacts`.
 
 ```
-browser.entitlements.txt
 work/cot/task1/public/build/en-US/target.tar.gz
 work/cot/task2/public/build/fr/target.tar.gz
 work/cot/task2/public/build/de/target-de.tar.gz
