@@ -27,7 +27,9 @@ git clone https://github.com/escapewindow/scriptworker-scripts
 # install scriptworker_client and iscript via |python setup.py develop|
 cd scriptworker-scripts/scriptworker_client
 python setup.py develop
-cd ../iscript
+cd ../vendored/mozbuild
+python setup.py develop
+cd ../../iscript
 python setup.py develop
 cd ../..
 
