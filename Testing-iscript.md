@@ -62,6 +62,12 @@ local_notarization_accounts: ["account1"]
 # We should make sure we're actually saving time with this.
 concurrency_limit: 2
 
+# Default keychain search path. We update this with the signing keychain before signing.
+# Defaults to ["$HOME/Library/Keychains/login.keychain-db", "/Library/Keychains/System.keychain"]
+default_keychains:
+    - "/Users/cltbld/Library/Keychains/login.keychain-db"
+    - "/Library/Keychains/System.keychain"
+
 # mac_config, as opposed to a future ios_config
 mac_config:
 
