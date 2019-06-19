@@ -107,7 +107,7 @@ mac_config:
         # keychain password
         keychain_password: ...
 
-        # pkg signing cert
+        # pkg signing cert. Set this to `""` or `null` to skip pkg signing (e.g. dep)
         pkg_cert_id: ...
 
         # apple notarization account info
