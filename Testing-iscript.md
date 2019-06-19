@@ -97,6 +97,10 @@ mac_config:
         # sign with entitlements file? we'll want to set this to `False` for dep once we're done testing
         sign_with_entitlements: true
 
+        # currently signature verification is broken for self-signed dep;
+        # set to `false` for dep, `true` for nightly and release
+        verify_mac_signature: true
+
         # app signing identity
         identity: ...
 
