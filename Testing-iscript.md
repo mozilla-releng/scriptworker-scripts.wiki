@@ -58,6 +58,11 @@ verbose: true
 # upstreamArtifacts, then we only notarize len(local_notarization_accounts) at a time.
 local_notarization_accounts: ["account1"]
 
+# If we have more than one scriptworker instance per host, we want to avoid conflicting
+# dmg mount points. We only need to specify this if we havemore than one scriptworker instance
+# per host.
+dmg_prefix: foo
+
 # Limit async concurrency to this number, in places where we're using a semaphore.
 # We should make sure we're actually saving time with this.
 concurrency_limit: 2
