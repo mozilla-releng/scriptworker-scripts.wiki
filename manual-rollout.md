@@ -4,17 +4,17 @@ We're not quite ready with the ronin-puppet changes, so this is a list of manual
 
 ## dep
 
-* [add self-signed developerID CA](#self-signed developerID CA)
-* [fix python 3 ssl](#fix python 3 ssl)
-* create the `depbld1` and `depbld2` users via [add a user](#add a user)
-* create the `tbbld` user via [add a user](#add a user)
+* [add self-signed developerID CA](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#self-signed-developerid-ca)
+* [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
+* create the `depbld1` and `depbld2` users via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
+* create the `tbbld` user via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
 * copy widevine repo up:
 
     * clone the widevine repo locally (private repo)
     * scp it up to host:/tmp
 
 * create `/builds/dep1`, owned by `depbld1`
-    * [create virtualenv](#create virtualenv)
+    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_dep.crt` and `dep-signing.keychain`
     * `scriptworker.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
@@ -25,7 +25,7 @@ We're not quite ready with the ronin-puppet changes, so this is a list of manual
         * make sure all `/builds` abspaths start with `/builds/dep1`
         * `dmg_prefix` should be "dep1"
 * create `/builds/dep2`, owned by `depbld2`
-    * [create virtualenv](#create virtualenv)
+    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_dep.crt` and `dep-signing.keychain`
     * `scriptworker.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
@@ -36,7 +36,7 @@ We're not quite ready with the ronin-puppet changes, so this is a list of manual
         * make sure all `/builds` abspaths start with `/builds/dep2`
         * `dmg_prefix` should be "dep2"
 * create `/builds/tb-dep`, owned by `tbbld`
-    * [create virtualenv](#create virtualenv)
+    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_dep.crt` and `dep-signing.keychain`
 
     * `scriptworker.yaml`
@@ -49,10 +49,10 @@ We're not quite ready with the ronin-puppet changes, so this is a list of manual
         * make sure all `/builds` abspaths start with `/builds/tb-dep`
         * `dmg_prefix` should be "tb"
     * make sure everything is still owned by the right user
-* [start in screen](#start up (screen))
+* [start in screen](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
 
 ## prod
-* [fix python 3 ssl](#fix python 3 ssl)
+* [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
 * create notary{1..10}
 * create /builds/scriptworker
     * scriptworker-scripts
@@ -68,7 +68,7 @@ We're not quite ready with the ronin-puppet changes, so this is a list of manual
 
 ## tb prod
 
-* [fix python 3 ssl](#fix python 3 ssl)
+* [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
 
 ## TODO
 
