@@ -1,0 +1,180 @@
+# Notarization rollout
+
+We're not quite ready with the ronin-puppet changes, so this is a list of manual steps.
+
+## dep
+
+* [add self-signed developerID CA](#self-signed developerID CA)
+* [fix python 3 ssl](#fix python 3 ssl)
+* create the `depbld1` and `depbld2` users via [add a user](#add a user)
+* create the `tbbld` user via [add a user](#add a user)
+* copy widevine repo up:
+
+    * clone the widevine repo locally (private repo)
+    * scp it up to host:/tmp
+
+* create `/builds/dep1`, owned by `depbld1`
+    * [create virtualenv](#create virtualenv)
+    * copy in `widevine_dep.crt` and `dep-signing.keychain`
+    * `scriptworker.yaml`
+        * copy from `dep-mac-v3-signing1:/builds/dep1/`
+        * `worker_id` will be `hostname` with `a`, `b`, or `tb` appended, e.g. `dep-mac-v3-signing1a`
+        * make sure all `/builds` abspaths start with `/builds/dep1`
+    * `script_config.yaml`
+        * copy from `dep-mac-v3-signing1:/builds/dep1/`
+        * make sure all `/builds` abspaths start with `/builds/dep1`
+        * `dmg_prefix` should be "dep1"
+* create `/builds/dep2`, owned by `depbld2`
+    * [create virtualenv](#create virtualenv)
+    * copy in `widevine_dep.crt` and `dep-signing.keychain`
+    * `scriptworker.yaml`
+        * copy from `dep-mac-v3-signing1:/builds/dep1/`
+        * `worker_id` will be `hostname` with `a`, `b`, or `tb` appended, e.g. `dep-mac-v3-signing1a`
+        * make sure all `/builds` abspaths start with `/builds/dep2`
+    * `script_config.yaml`
+        * copy from `dep-mac-v3-signing1:/builds/dep1/`
+        * make sure all `/builds` abspaths start with `/builds/dep2`
+        * `dmg_prefix` should be "dep2"
+* create `/builds/tb-dep`, owned by `tbbld`
+    * [create virtualenv](#create virtualenv)
+    * copy in `widevine_dep.crt` and `dep-signing.keychain`
+
+    * `scriptworker.yaml`
+        * copy from `dep-mac-v3-signing1:/builds/dep1/`
+        * `worker_id` will be `hostname` with `a`, `b`, or `tb` appended, e.g. `dep-mac-v3-signing1a`
+        * make sure all `/builds` abspaths start with `/builds/tb-dep`
+        * change firefox to thunderbird
+    * `script_config.yaml`
+        * copy from `dep-mac-v3-signing1:/builds/dep1/`
+        * make sure all `/builds` abspaths start with `/builds/tb-dep`
+        * `dmg_prefix` should be "tb"
+    * make sure everything is still owned by the right user
+* [start in screen](#start up (screen))
+
+## prod
+* [fix python 3 ssl](#fix python 3 ssl)
+* create notary{1..10}
+* create /builds/scriptworker
+    * scriptworker-scripts
+    * scriptworker
+    * widevine
+    * widevine-{dep,prod}.crt
+    * scriptworker.yaml
+    * `script_config.yaml`
+    * nightly-signing.keychain
+    * release-signing.keychain
+* /home/cltbld/ed25519
+* start in screen
+
+## tb prod
+
+* [fix python 3 ssl](#fix python 3 ssl)
+
+## TODO
+
+* puppet!
+    * supervisor or launchdaemons
+* log-aggregator
+* mig
+    * add to login alerts
+* papertrail
+    * make sure this shows up
+
+
+# Steps
+
+## fix python 3 ssl
+
+as root, `cd /Applications/Python\ 3.7; ./Install\ Certificates.command`
+
+This will [fix the `SSL: CERIFICATE_VERIFY_FAILED` errors](https://stackoverflow.com/questions/40684543/how-to-make-python-use-ca-certificates-from-mac-os-truststore#comment89070798_42107877)
+
+## self-signed developerID CA
+
+(These are manual steps of these [build-puppet steps](https://github.com/mozilla-releng/build-puppet/blob/master/modules/signingserver/manifests/base.pp#L51-L65).)
+
+* download the [self-signed cert](https://github.com/mozilla-releng/build-puppet/blob/master/modules/signingserver/files/DeveloperIDCA.cer) to /tmp
+    * (I had issues getting curl to download the file, rather than html redirecting me to the file, so I downloaded to laptop then scp'ed up to host)
+    * copy it to the appropriate host (e.g. scp to /tmp)
+* as root,
+
+```
+    /usr/bin/security add-trusted-cert -r trustAsRoot -k /Library/Keychains/System.keychain /tmp/DeveloperIDCA.cer
+    # expected output: `SecTrustSettingsSetTrustSettings: The authorization was denied since no user interaction was possible.`
+```
+
+* to verify,
+
+```
+    /usr/bin/security dump-keychain /Library/Keychains/System.keychain | /usr/bin/grep 'Developer ID Certification'
+    # should show some output
+```
+
+## add a user
+* create the user: as root,
+
+    * `/usr/sbin/sysadminctl -addUser $USER -admin -password -`
+
+    * paste in the new user's password (these are listed in the passwords files)
+
+* add to sudoers
+
+    * `visudo`, then add `$USER ALL=(ALL) NOPASSWD: ALL` per `depbld`/`tbbld`/`cltbld` user we're going to use to run `iscript`.
+
+    * we currently only need `/usr/bin/su` for notarization (prod only) and `/usr/bin/pkgbuild` for both prod and dep, so we could restrict this further, e.g.
+
+        ```
+        # on prod boxen
+        cltbld ALL=(root) NOPASSWD: /usr/bin/su
+        cltbld ALL=(root) NOPASSWD: /usr/bin/pkgbuild
+        # on dep boxen
+        depbld1 ALL=(root) NOPASSWD: /usr/bin/pkgbuild
+        ```
+
+## create virtualenv
+    ```
+    # These will be different per machine
+    VENV_ROOT=/builds/dep1
+    VENV_USER=depbld1
+
+    sudo mkdir -p $VENV_ROOT
+    python3 -mvenv $VENV_ROOT
+    sudo chown -R $VENV_USER $VENV_ROOT
+    sudo su - $VENV_USER
+
+    # Re-set VENV_ROOT, since we've su'ed
+    VENV_ROOT=/builds/dep1
+
+    cd $VENV_ROOT
+    . bin/activate
+
+    # install iscript
+    git clone https://github.com/escapewindow/scriptworker-scripts
+    cd scriptworker-scripts
+
+    # mozbuild
+    cd vendored/mozbuild
+    python setup.py install
+    cd ../..
+
+    cd scriptworker_client
+    python setup.py develop  # until this stabilizes a bit
+    cd ..
+
+    # iscript
+    cd iscript
+    python setup.py develop  # until this stabilizes a bit
+    cd ..
+
+    cd $VENV_ROOT
+    pip install scriptworker
+
+    # widevine
+    # assumes we've already scp'ed the repo up to /tmp
+    cp -r /tmp/widevine .
+    cd widevine
+    python setup.py develop
+    cd ..
+    ```
+
+## start up (screen)
