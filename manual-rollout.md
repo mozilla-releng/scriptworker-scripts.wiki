@@ -2,6 +2,8 @@
 
 We're not quite ready with the ronin-puppet changes, so this is a list of manual steps.
 
+Some of the secrets are in the releng passwords repo, `notarization-*`.
+
 ## dep
 
 * [add self-signed developerID CA](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#self-signed-developerid-ca)
