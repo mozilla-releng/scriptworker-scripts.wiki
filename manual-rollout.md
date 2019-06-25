@@ -50,6 +50,7 @@ We're not quite ready with the ronin-puppet changes, so this is a list of manual
         * `dmg_prefix` should be "tb"
     * make sure everything is still owned by the right user
 * [start in screen](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
+* clean up: any files in `/tmp` etc
 
 ## prod
 * [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
