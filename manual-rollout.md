@@ -107,7 +107,9 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
     * add to login alerts
 * papertrail
     * make sure this shows up
-
+* nagios
+* fde
+* shortlist
 
 # Steps
 
