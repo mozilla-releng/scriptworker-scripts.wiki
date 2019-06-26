@@ -70,7 +70,9 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
         * `worker_id` will be `hostname`
     * `script_config.yaml`
         * copy from `mac-v3-signing5:/builds/scriptworker/`
-* copy in `/home/cltbld/ed25519`
+* copy in `/home/cltbld/ed25519_privkey`
+    * this is a text file with no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
+    * make sure to `chown cltbld` and `chmod 400`
 * [start in screen](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
 * clean up: any files in `/tmp` etc
 
