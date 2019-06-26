@@ -60,18 +60,19 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 ## prod
 * [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
 * [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
-* create notary{1..10}
-* create /builds/scriptworker
-    * scriptworker-scripts
-    * scriptworker
-    * widevine
-    * widevine-{dep,prod}.crt
-    * scriptworker.yaml
+* create notary{1..10} via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
+    * e.g. `for i in {1..10}; do /usr/sbin/sysadminctl -addUser notary$i -password - ; done`
+* create `/builds/scriptworker`, owned by `cltbld`
+    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
+    * copy in `widevine_prod.crt`, `nightly-signing.keychain`, `release-signing.keychain`
+    * `scriptworker.yaml`
+        * copy from `mac-v3-signing5:/builds/scriptworker/`
+        * `worker_id` will be `hostname`
     * `script_config.yaml`
-    * nightly-signing.keychain
-    * release-signing.keychain
-* /home/cltbld/ed25519
-* start in screen
+        * copy from `mac-v3-signing5:/builds/scriptworker/`
+* copy in `/home/cltbld/ed25519`
+* [start in screen](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
+* clean up: any files in `/tmp` etc
 
 ## tb prod
 
