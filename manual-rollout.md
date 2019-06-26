@@ -183,3 +183,17 @@ This will [fix the `SSL: CERIFICATE_VERIFY_FAILED` errors](https://stackoverflow
     ```
 
 ## start up (screen)
+
+In screen,
+
+```
+# these will be different per host/root
+USER=depbld1
+ROOT=/builds/dep1
+
+sudo su - $USER
+cd $ROOT
+bin/scriptworker scriptworker.yaml
+# This should start up and begin claimWork calls
+ctrl-A D # to exit screen
+```
