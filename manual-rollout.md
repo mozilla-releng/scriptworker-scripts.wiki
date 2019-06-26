@@ -147,7 +147,7 @@ So we can use the xcode utilities
     VENV_USER=depbld1
 
     sudo mkdir -p $VENV_ROOT
-    python3 -mvenv $VENV_ROOT
+    sudo python3 -mvenv $VENV_ROOT
     sudo chown -R $VENV_USER $VENV_ROOT
     sudo su - $VENV_USER
 
