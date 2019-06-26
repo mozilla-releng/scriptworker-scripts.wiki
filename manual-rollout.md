@@ -11,6 +11,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 * [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
 * create the `depbld1` and `depbld2` users via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
 * create the `tbbld` user via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
+* add the `depbld1`, `depbld2`, and `tbbld` users [to sudoers](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
 * copy widevine repo up:
 
     * clone the widevine repo locally (private repo)
@@ -63,6 +64,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 * create notary{1..10} via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
     * e.g. as root, `for i in {1..10}; do /usr/sbin/sysadminctl -addUser notary$i -password - ; done`
     * paste in the pw from `notarization-prod`
+* add the `cltbld` user [to sudoers](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
 * create `/builds/scriptworker`, owned by `cltbld`
     * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_prod.crt`, `nightly-signing.keychain`, `release-signing.keychain`
@@ -84,6 +86,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 * create notary{1..10} via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
     * e.g. `for i in {1..10}; do /usr/sbin/sysadminctl -addUser notary$i -password - ; done`
     * paste in the pw from `notarization-prod`
+* add the `cltbld` user [to sudoers](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
 * create `/builds/scriptworker`, owned by `cltbld`
     * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_prod.crt`, `nightly-signing.keychain`, `release-signing.keychain`
@@ -146,18 +149,19 @@ So we can use the xcode utilities
 
     * paste in the new user's password (these are listed in the passwords files)
 
-* add to sudoers
+## add to sudoers
 
-    * `visudo`, then add `$USER ALL=(ALL) NOPASSWD: ALL` per `depbld`/`tbbld`/`cltbld` user we're going to use to run `iscript`.
+    * as root, `visudo`, then add `$USER ALL=(ALL) NOPASSWD: ALL` per `depbld`/`tbbld`/`cltbld` user we're going to use to run `iscript`.
 
     * we currently only need `/usr/bin/su` for notarization (prod only) and `/usr/bin/pkgbuild` for both prod and dep, so we could restrict this further, e.g.
 
         ```
         # on prod boxen
-        cltbld ALL=(root) NOPASSWD: /usr/bin/su
-        cltbld ALL=(root) NOPASSWD: /usr/bin/pkgbuild
+        cltbld ALL=(root) NOPASSWD: ALL
         # on dep boxen
         depbld1 ALL=(root) NOPASSWD: /usr/bin/pkgbuild
+        depbld2 ALL=(root) NOPASSWD: /usr/bin/pkgbuild
+        tbbld ALL=(root) NOPASSWD: /usr/bin/pkgbuild
         ```
 
 ## create virtualenv
