@@ -98,21 +98,17 @@ This will [fix the `SSL: CERIFICATE_VERIFY_FAILED` errors](https://stackoverflow
 
 (These are manual steps of these [build-puppet steps](https://github.com/mozilla-releng/build-puppet/blob/master/modules/signingserver/manifests/base.pp#L51-L65).)
 
-* download the [self-signed cert](https://github.com/mozilla-releng/build-puppet/blob/master/modules/signingserver/files/DeveloperIDCA.cer) to /tmp
-    * (I had issues getting curl to download the file, rather than html redirecting me to the file, so I downloaded to laptop then scp'ed up to host)
-    * copy it to the appropriate host (e.g. scp to /tmp)
-* as root,
-
 ```
-    /usr/bin/security add-trusted-cert -r trustAsRoot -k /Library/Keychains/System.keychain /tmp/DeveloperIDCA.cer
-    # expected output: `SecTrustSettingsSetTrustSettings: The authorization was denied since no user interaction was possible.`
-```
+# get certificate
+curl -L https://github.com/mozilla-releng/build-puppet/blob/master/modules/signingserver/files/DeveloperIDCA.cer?raw=true -o /tmp/DeveloperIDCA.cer
 
-* to verify,
+# install certificate
+sudo /usr/bin/security add-trusted-cert -r trustAsRoot -k /Library/Keychains/System.keychain /tmp/DeveloperIDCA.cer
+# expected output: `SecTrustSettingsSetTrustSettings: The authorization was denied since no user interaction was possible.`
 
-```
-    /usr/bin/security dump-keychain /Library/Keychains/System.keychain | /usr/bin/grep 'Developer ID Certification'
-    # should show some output
+# verify:
+sudo /usr/bin/security dump-keychain /Library/Keychains/System.keychain | /usr/bin/grep 'Developer ID Certification'
+# should show some output
 ```
 
 ## add a user
