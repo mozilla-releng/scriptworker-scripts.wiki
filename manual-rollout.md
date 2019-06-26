@@ -8,6 +8,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 
 * [add self-signed developerID CA](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#self-signed-developerid-ca)
 * [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
+* [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
 * create the `depbld1` and `depbld2` users via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
 * create the `tbbld` user via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
 * copy widevine repo up:
@@ -58,6 +59,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 
 ## prod
 * [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
+* [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
 * create notary{1..10}
 * create /builds/scriptworker
     * scriptworker-scripts
@@ -110,6 +112,9 @@ sudo /usr/bin/security add-trusted-cert -r trustAsRoot -k /Library/Keychains/Sys
 sudo /usr/bin/security dump-keychain /Library/Keychains/System.keychain | /usr/bin/grep 'Developer ID Certification'
 # should show some output
 ```
+## accept xcode license
+So we can use the xcode utilities
+`sudo xcodebuild -license accept`
 
 ## add a user
 * create the user: as root,
