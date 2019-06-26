@@ -84,7 +84,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 * [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
 * [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
 * create notary{1..10} via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
-    * e.g. `for i in {1..10}; do /usr/sbin/sysadminctl -addUser notary$i -password - ; done`
+    * e.g. as root, `for i in {1..10}; do /usr/sbin/sysadminctl -addUser notary$i -password - ; done`
     * paste in the pw from `notarization-prod`
 * add the `cltbld` user [to sudoers](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
 * create `/builds/scriptworker`, owned by `cltbld`
