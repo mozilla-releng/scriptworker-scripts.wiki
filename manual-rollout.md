@@ -43,9 +43,11 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 
     * `scriptworker.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
+        * `worker_type` will be `tb-depsigning-mac-v1`
         * `worker_id` will be `hostname` with `a`, `b`, or `tb` appended, e.g. `dep-mac-v3-signing1a`
         * make sure all `/builds` abspaths start with `/builds/tb-dep`
-        * change firefox to thunderbird
+        * change `cot_product` to thunderbird
+        * credentials will be different (tb-dep)
     * `script_config.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
         * make sure all `/builds` abspaths start with `/builds/tb-dep`
