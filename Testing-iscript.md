@@ -96,7 +96,7 @@ mac_config:
         supported_behaviors:
             - mac_sign
             - mac_sign_and_pkg
-            - mac_pkg
+            - mac_geckodriver
             - mac_notarize
 
         # sign with entitlements file? we'll want to set this to `False` for dep once we're done testing
@@ -181,7 +181,7 @@ minus comments:
 
         # this can be one of:
         # mac_notarize: sign, notarize app, create and sign pkg
-        # mac_pkg: create and sign pkg from signed app
+        # mac_geckodriver: sign the geckodriver binary
         # mac_sign: sign app
         # mac_sign_and_pkg: sign app, create and sign pkg
         "behavior": "mac_notarize"
