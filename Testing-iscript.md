@@ -215,3 +215,6 @@ So something like this works:
 # after activating venv
 rm -rf artifacts && iscript script_config.yaml 2>&1 | tee log.`date '+%Y%m%d%H%M'`
 ```
+
+# see also
+* [staging update testing](https://gist.github.com/escapewindow/34b112e0ff331132d1a175df98c544dc)
