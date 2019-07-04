@@ -6,19 +6,19 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 
 ## dep
 
-* [add self-signed developerID CA](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#self-signed-developerid-ca)
-* [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
-* [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
-* create the `depbld1` and `depbld2` users via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
-* create the `tbbld` user via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
-* add the `depbld1`, `depbld2`, and `tbbld` users [to sudoers](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
+* [add self-signed developerID CA](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#self-signed-developerid-ca)
+* [fix python 3 ssl](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
+* [accept the xcode license](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
+* create the `depbld1` and `depbld2` users via [add a user](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#add-a-user)
+* create the `tbbld` user via [add a user](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#add-a-user)
+* add the `depbld1`, `depbld2`, and `tbbld` users [to sudoers](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
 * copy widevine repo up:
 
     * clone the widevine repo locally (private repo)
     * scp it up to host:/tmp
 
 * create `/builds/dep1`, owned by `depbld1`
-    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
+    * [create virtualenv](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_dep.crt` and `dep-signing.keychain`
     * `scriptworker.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
@@ -29,7 +29,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
         * make sure all `/builds` abspaths start with `/builds/dep1`
         * `dmg_prefix` should be "dep1"
 * create `/builds/dep2`, owned by `depbld2`
-    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
+    * [create virtualenv](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_dep.crt` and `dep-signing.keychain`
     * `scriptworker.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
@@ -40,7 +40,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
         * make sure all `/builds` abspaths start with `/builds/dep2`
         * `dmg_prefix` should be "dep2"
 * create `/builds/tb-dep`, owned by `tbbld`
-    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
+    * [create virtualenv](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_dep.crt` and `dep-signing.keychain`
 
     * `scriptworker.yaml`
@@ -55,18 +55,18 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
         * make sure all `/builds` abspaths start with `/builds/tb-dep`
         * `dmg_prefix` should be "tb"
     * make sure everything is still owned by the right user
-* [start in screen](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
+* [start in screen](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
 * clean up: any files in `/tmp` etc
 
 ## prod
-* [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
-* [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
-* create notary{1..10} via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
+* [fix python 3 ssl](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
+* [accept the xcode license](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
+* create notary{1..10} via [add a user](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#add-a-user)
     * e.g. as root, `for i in {1..10}; do /usr/sbin/sysadminctl -addUser notary$i -password - ; done`
     * paste in the pw from `notarization-prod`
-* add the `cltbld` user [to sudoers](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
+* add the `cltbld` user [to sudoers](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
 * create `/builds/scriptworker`, owned by `cltbld`
-    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
+    * [create virtualenv](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_prod.crt`, `nightly-signing.keychain`, `release-signing.keychain`
     * `scriptworker.yaml`
         * copy from `mac-v3-signing5:/builds/scriptworker/`
@@ -76,19 +76,19 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 * copy in `/home/cltbld/ed25519_privkey`
     * this is a text file with no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
     * make sure to `chown cltbld` and `chmod 400`
-* [start in screen](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
+* [start in screen](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
 * clean up: any files in `/tmp` etc
 
 ## tb prod
 
-* [fix python 3 ssl](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
-* [accept the xcode license](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
-* create notary{1..10} via [add a user](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-a-user)
+* [fix python 3 ssl](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#fix-python-3-ssl)
+* [accept the xcode license](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#accept-xcode-license)
+* create notary{1..10} via [add a user](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#add-a-user)
     * e.g. as root, `for i in {1..10}; do /usr/sbin/sysadminctl -addUser notary$i -password - ; done`
     * paste in the pw from `notarization-prod`
-* add the `cltbld` user [to sudoers](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
+* add the `cltbld` user [to sudoers](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#add-to-sudoers)
 * create `/builds/scriptworker`, owned by `cltbld`
-    * [create virtualenv](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
+    * [create virtualenv](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#create-virtualenv)
     * copy in `widevine_prod.crt`, `nightly-signing.keychain`, `release-signing.keychain`
     * `scriptworker.yaml`
         * copy from `tb-mac-v3-signing1:/builds/scriptworker/`
@@ -98,7 +98,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 * copy in `/home/cltbld/ed25519_privkey`
     * this is a text file with no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
     * make sure to `chown cltbld` and `chmod 400`
-* [start in screen](https://github.com/escapewindow/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
+* [start in screen](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout#start-up-screen)
 * clean up: any files in `/tmp` etc
 
 ## TODO
@@ -182,7 +182,7 @@ So we can use the xcode utilities
     . bin/activate
 
     # install iscript
-    git clone https://github.com/escapewindow/scriptworker-scripts
+    git clone https://github.com/mozilla-releng/scriptworker-scripts
     cd scriptworker-scripts
 
     # mozbuild

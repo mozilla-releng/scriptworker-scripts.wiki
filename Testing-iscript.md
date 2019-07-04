@@ -18,7 +18,7 @@ These steps take us from testing manually via individual commands or bash script
 cd /builds/notarization/aki
 
 # clone iscript
-git clone https://github.com/escapewindow/scriptworker-scripts
+git clone https://github.com/mozilla-releng/scriptworker-scripts
 
 # create a python3 virtualenv.
 /tools/python36/bin/python3.6 -mvenv venv
