@@ -207,6 +207,8 @@ work/cot/task2/public/build/de/target-de.tar.gz
 work/task.json
 ```
 
+You can create the work dir, task.json, and download the appropriate cot artifacts, by using the built-in `create_test_workdir [-h] [--path PATH] [--overwrite] task_id` from scriptworker. Given a scriptworker task_id, it will download the task.json and `upstreamArtifacts`, and put them in `PATH` (defaults to `./work`).
+
 ## running iscript
 
 We want to:
