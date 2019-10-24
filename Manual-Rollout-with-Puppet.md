@@ -17,9 +17,9 @@ This is so that we can deploy them with puppet later, after secrets safety is as
 
 ```
 for username in depbld1 depbld2 tbbld; do 
-cp widevine_dep.crt /builds/${user}/certs/
-cp dep-signing.keychain /builds/${user}/certs/
-chown ${user} /builds/${user}/certs/* 
+  cp widevine_dep.crt /builds/${username}/certs/
+  cp dep-signing.keychain /builds/${username}/certs/
+  chown ${user} /builds/${username}/certs/* 
 done
 ```
 ```
