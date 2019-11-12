@@ -1,3 +1,7 @@
+# Imaging and puppetizing
+
+TODO
+
 # Notarization rollout
 
 [Ronin Puppet](https://github.com/mozilla-platform-ops/ronin_puppet) doesn't have all of our secrets, so after a machine is deployed we need to manually perform a few steps.
