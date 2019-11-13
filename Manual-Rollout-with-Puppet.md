@@ -2,6 +2,10 @@
 
 For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action?pageId=34014655).
 
+For puppetizing from Simon's env, try
+
+> /opt/puppetlabs/bin/puppet apply --modulepath=/private/etc/puppet/environments/sfraser/code/modules:/private/etc/puppet/environments/sfraser/r10k_modules/ --hiera_config=/private/etc/puppet/environments/production/code/hiera.yaml --logdest=console --detailed-exitcodes /private/etc/puppet/environments/sfraser/code/manifests/ 
+
 # Notarization rollout
 
 [Ronin Puppet](https://github.com/mozilla-platform-ops/ronin_puppet) doesn't have all of our secrets, so after a machine is deployed we need to manually perform a few steps.
