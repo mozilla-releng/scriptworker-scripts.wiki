@@ -1,6 +1,6 @@
 # Imaging and puppetizing
 
-TODO
+For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action?pageId=34014655).
 
 # Notarization rollout
 
