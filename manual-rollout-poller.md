@@ -10,6 +10,11 @@ n/a, the poller user is only needed for notarization.
 
 ## prod / tb-prod
 
+* add `mac_notarize_part_1` and `mac_notarize_part_3` to `/builds/scriptworker/script_config.yaml`
+* install notarization-poller
+    * update `/builds/scriptworker/scriptworker-scripts` to `escapewindow/notarization-poller` (you may need to add the escapewindow remote and fetch)
+    * `/builds/scriptworker/bin/python setup.py develop` in `/builds/scriptworker/scriptworker-scripts/notarization-poller`
+    * might want to upgrade scriptworker and redo `python setup.py develop` in `scriptworker_client` and `iscript` as well
 * create poller user via [add a user](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout-poller#add-a-user)
     * e.g. as root, `/usr/sbin/sysadminctl -addUser poller -password -`
     * paste in the pw from `notarization-prod`
@@ -17,7 +22,7 @@ n/a, the poller user is only needed for notarization.
     * copy in `poller.yml`
         * copy from `mac-v3-signing2:/builds/scriptworker/poller/` for fx prod
         * copy from `tb-mac-v3-signing1:/builds/scriptworker/poller/` for tb prod
-    * install notarization-poller TODO
+        * clientId is `poller-$HOSTNAME`
 * [start in screen](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout-poller#start-up-screen)
 * clean up: any files in `/tmp` etc
 
@@ -33,10 +38,6 @@ n/a, the poller user is only needed for notarization.
     * `/usr/sbin/sysadminctl -addUser $USER -admin -password -`
 
     * paste in the new user's password (these are listed in the passwords files)
-
-## install notarization-poller
-    ```
-    ```
 
 ## start up (screen)
 
