@@ -22,7 +22,8 @@ softwareupdate --list
 # Installs Safari13.1MojaveAuto-13.1 and Security Update 2020-002-10.14.6
 softwareupdate --install -R -r
 
-# wait for reboot: ___min?
+# wait for reboot: ~6min?
 
-# Ideally update Xcode at this point
+# Download Xcode_11.4.xip from developer.apple.com
+# Upload it to the mac
 ```
