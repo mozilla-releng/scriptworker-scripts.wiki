@@ -1,5 +1,7 @@
 # Mac update
 
+In [bug 1628491](https://bugzilla.mozilla.org/show_bug.cgi?id=1628491), we need to look at keeping the mac signers' Xcode up to date. This is an attempt to do so without reimaging.
+
 Aki is testing on mac-v3-signing9 to see if we can update macOS and Xcode without remote desktop, the App Store, or reimaging.
 
 ```
