@@ -9,10 +9,20 @@ Aki is testing on mac-v3-signing9 to see if we can update macOS and Xcode withou
 sudo -u root -i
 
 # from https://stackoverflow.com/a/34617930
-# as root
+
 # list available updates
 softwareupdate --list
-
 # Installs macOS 10.14.6 and restarts, assuming that's the only update in the list
 softwareupdate --install -R -r
+
+# wait for reboot: ~15min?
+
+# list available updates
+softwareupdate --list
+# Installs Safari13.1MojaveAuto-13.1 and Security Update 2020-002-10.14.6
+softwareupdate --install -R -r
+
+# wait for reboot: ___min?
+
+# Ideally update Xcode at this point
 ```
