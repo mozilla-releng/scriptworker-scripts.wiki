@@ -24,6 +24,8 @@ softwareupdate --install -R -r
 
 # wait for reboot: ~6min?
 
-# Download Xcode_11.4.xip from developer.apple.com
+# Download Xcode_11.4.xip and Command_Line_Tools_for_Xcode_11.4.dmg from developer.apple.com
+# https://download.developer.apple.com/Developer_Tools/Xcode_11.4/Xcode_11.4.xip , needs login
+# https://download.developer.apple.com/Developer_Tools/Command_Line_Tools_for_Xcode_11.4/Command_Line_Tools_for_Xcode_11.4.dmg
 # Upload it to the mac
 ```
