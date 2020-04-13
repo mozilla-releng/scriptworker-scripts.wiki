@@ -56,6 +56,7 @@ verbose: true
 
 # These are used for multi_account notarization. If there are fewer accounts than apps in
 # upstreamArtifacts, then we only notarize len(local_notarization_accounts) at a time.
+# (post- bug 1620697, we're no longer using these due to `single_zip`.)
 local_notarization_accounts: ["account1"]
 
 # If we have more than one scriptworker instance per host, we want to avoid conflicting
@@ -84,7 +85,8 @@ mac_config:
         # 1. single daemon, multi_account, multiple apps per task;
         # 2. single daemon, single zip, multiple apps per task;
         # 3. multiple daemons, single zip, single app per task
-        notarize_type: multi_account
+        # post- bug 1620697, we're now using `single_zip`.
+        notarize_type: single_zip
 
         # This is the path to the keychain
         signing_keychain: /path/to/dep.keychain
