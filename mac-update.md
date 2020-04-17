@@ -35,3 +35,4 @@ sudo mv Xcode.app old  # backup, cleanup later
 sudo xip --expand XIP_PATH
 
 # Currently hitting issues mounting the commandline tools dmg; I probably need to puppetize to have a logged in user
+# extracted the pkg on my laptop, and tried to install via `sudo install ...`. This may be a Catalina-only pkg??
