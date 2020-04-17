@@ -2,19 +2,13 @@
 
 For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action?pageId=34014655).
 
-For puppetizing from Simon's env, try
+As of 2020.04.15, this automatically puppetizes the machine.
 
-> /opt/puppetlabs/bin/puppet apply --modulepath=/private/etc/puppet/environments/sfraser/code/modules:/private/etc/puppet/environments/sfraser/r10k_modules/ --hiera_config=/private/etc/puppet/environments/production/code/hiera.yaml --logdest=console --detailed-exitcodes /private/etc/puppet/environments/sfraser/code/manifests/ 
+This will create the following files:
 
-This might be:
-
-```
-ENV=production
-/opt/puppetlabs/bin/puppet apply \
-  --modulepath=/private/etc/puppet/environments/$ENV/code/modules:/private/etc/puppet/environments/$ENV/code/r10k_modules/ \
---hiera_config=/private/etc/puppet/environments/production/code/hiera.yaml --logdest=console \
---detailed-exitcodes /private/etc/puppet/environments/$ENV/code/manifests/
-```
+- `/var/root/bootstrap_mojave.sh` which contains the logic for puppetizing
+- `/var/root/vault.yaml` with the secrets
+- plus a `/tmp/puppet_working.RANDOM_STRING` where we've downloaded a master tarball from the `ronin_puppet` repo. (This doesn't contain a `.git` directory.)
 
 # Notarization rollout
 
@@ -78,3 +72,18 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
 * `chmod 400 /builds/cltbld/certs/*`
 * `launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist`
 
+## Old puppetizing docs
+
+For puppetizing from Simon's env, try
+
+> /opt/puppetlabs/bin/puppet apply --modulepath=/private/etc/puppet/environments/sfraser/code/modules:/private/etc/puppet/environments/sfraser/r10k_modules/ --hiera_config=/private/etc/puppet/environments/production/code/hiera.yaml --logdest=console --detailed-exitcodes /private/etc/puppet/environments/sfraser/code/manifests/ 
+
+This might be:
+
+```
+ENV=production
+/opt/puppetlabs/bin/puppet apply \
+  --modulepath=/private/etc/puppet/environments/$ENV/code/modules:/private/etc/puppet/environments/$ENV/code/r10k_modules/ \
+--hiera_config=/private/etc/puppet/environments/production/code/hiera.yaml --logdest=console \
+--detailed-exitcodes /private/etc/puppet/environments/$ENV/code/manifests/
+```
