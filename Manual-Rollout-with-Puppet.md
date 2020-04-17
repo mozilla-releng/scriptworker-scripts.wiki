@@ -2,13 +2,15 @@
 
 For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action?pageId=34014655).
 
-As of 2020.04.15, this automatically puppetizes the machine.
+As of 2020.04.15, this automatically puppetizes the machine. However, it's busted due to an issue around widevine?
 
 This will create the following files:
 
 - `/var/root/bootstrap_mojave.sh` which contains the logic for puppetizing
 - `/var/root/vault.yaml` with the secrets
 - plus a `/tmp/puppet_working.RANDOM_STRING` where we've downloaded a master tarball from the `ronin_puppet` repo. (This doesn't contain a `.git` directory.)
+
+It's missing the `/etc/puppet` directory, probably because the puppetization failed.
 
 # Notarization rollout
 
