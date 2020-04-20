@@ -2,7 +2,8 @@
 
 For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action?pageId=34014655).
 
-As of 2020.04.15, this automatically puppetizes the machine. However, it's busted due to an issue around widevine?
+- As of 2020.04.15, this automatically puppetizes the machine. However, it's busted due to an issue around widevine?
+- As of 2020.04.20, widevine is fixed with [this commit](https://github.com/mozilla-platform-ops/ronin_puppet/pull/176/commits/07772225481fc5404de6efaf76406be9c010fe85) on the notarization-poller branch.
 
 This will create the following files:
 
@@ -10,7 +11,7 @@ This will create the following files:
 - `/var/root/vault.yaml` with the secrets
 - plus a `/tmp/puppet_working.RANDOM_STRING` where we've downloaded a master tarball from the `ronin_puppet` repo. (This doesn't contain a `.git` directory.)
 
-It's missing the `/etc/puppet` directory, probably because the puppetization failed.
+It's missing the `/etc/puppet` directory.
 
 # Notarization rollout
 
