@@ -23,6 +23,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
     * `scriptworker.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
         * `worker_id` will be `hostname` with `a`, `b`, or `tb` appended, e.g. `dep-mac-v3-signing1a`
+        * `worker_group` will be `mdc1` or `mdc2`
         * make sure all `/builds` abspaths start with `/builds/dep1`
     * `script_config.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
@@ -34,6 +35,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
     * `scriptworker.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
         * `worker_id` will be `hostname` with `a`, `b`, or `tb` appended, e.g. `dep-mac-v3-signing1a`
+        * `worker_group` will be `mdc1` or `mdc2`
         * make sure all `/builds` abspaths start with `/builds/dep2`
     * `script_config.yaml`
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
@@ -47,6 +49,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
         * copy from `dep-mac-v3-signing1:/builds/dep1/`
         * `worker_type` will be `tb-depsigning-mac-v1`
         * `worker_id` will be `hostname` with `a`, `b`, or `tb` appended, e.g. `dep-mac-v3-signing1a`
+        * `worker_group` will be `mdc1` or `mdc2`
         * make sure all `/builds` abspaths start with `/builds/tb-dep`
         * change `cot_product` to thunderbird
         * credentials will be different (tb-dep)
@@ -71,6 +74,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
     * `scriptworker.yaml`
         * copy from `mac-v3-signing5:/builds/scriptworker/`
         * `worker_id` will be `hostname`
+        * `worker_group` will be `mdc1` or `mdc2`
     * `script_config.yaml`
         * copy from `mac-v3-signing5:/builds/scriptworker/`
 * copy in `/home/cltbld/ed25519_privkey`
@@ -93,6 +97,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
     * `scriptworker.yaml`
         * copy from `tb-mac-v3-signing1:/builds/scriptworker/`
         * `worker_id` will be `hostname`
+        * `worker_group` will be `mdc1` or `mdc2`
     * `script_config.yaml`
         * copy from `tb-mac-v3-signing1:/builds/scriptworker/`
 * copy in `/home/cltbld/ed25519_privkey`
