@@ -4,7 +4,7 @@ For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action
 
 - As of 2020.04.15, this automatically puppetizes the machine. However, it's busted due to an issue around widevine?
 - As of 2020.04.20, widevine is fixed with [this commit](https://github.com/mozilla-platform-ops/ronin_puppet/pull/176/commits/07772225481fc5404de6efaf76406be9c010fe85) on the notarization-poller branch.
-- As of 2020.06.18, v3 `ronin_puppet` now works in mdc2, but needs may need to be reverted from v4 puppet in mdc1. More [here](https://bugzilla.mozilla.org/show_bug.cgi?id=1639352#c26).
+- As of 2020.06.18, v3 `ronin_puppet` now works in mdc2, but may need to be reverted from v4 puppet in mdc1. More [here](https://bugzilla.mozilla.org/show_bug.cgi?id=1639352#c26).
 
 This will create the following files:
 
