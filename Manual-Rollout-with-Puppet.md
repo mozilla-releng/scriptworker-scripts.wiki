@@ -57,7 +57,7 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
     * `ed25519_privkey` must have no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
 * `chown cltbld /builds/cltbld/certs/*`
 * `chmod 400 /builds/cltbld/certs/*`
-* `launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist`
+* add `mac_notarize_part_1` and `mac_notarize_part_3` to the 2 supported behaviors locations in `script_config.yaml`
 
 ## Thunderbird production
 
@@ -73,7 +73,7 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
     * `ed25519_privkey` must have no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
 * `chown tbbld /builds/cltbld/certs/*`
 * `chmod 400 /builds/cltbld/certs/*`
-* `launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist`
+* add `mac_notarize_part_1` and `mac_notarize_part_3` to the 2 supported behaviors locations in `script_config.yaml`
 
 ## Old puppetizing docs
 
