@@ -58,6 +58,8 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
 * `chown cltbld /builds/cltbld/certs/*`
 * `chmod 400 /builds/cltbld/certs/*`
 * add `mac_notarize_part_1` and `mac_notarize_part_3` to the 2 supported behaviors locations in `script_config.yaml`
+* update the access token in `scriptworker.yaml`
+* update the workerGroup in `scriptworker.yaml` to `mdc1` or `mdc2` as appropriate
 
 ## Thunderbird production
 
@@ -74,6 +76,8 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
 * `chown tbbld /builds/cltbld/certs/*`
 * `chmod 400 /builds/cltbld/certs/*`
 * add `mac_notarize_part_1` and `mac_notarize_part_3` to the 2 supported behaviors locations in `script_config.yaml`
+* update the access token in `scriptworker.yaml`
+* update the workerGroup in `scriptworker.yaml` to `mdc1` or `mdc2` as appropriate
 
 ## Old puppetizing docs
 
