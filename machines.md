@@ -5,7 +5,7 @@
 | mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
 | mac-v3-signing5.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
 | mac-v3-signing6.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker |    |
-| mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
+| mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | quarantined to puppetize py38 |
 | mac-v3-signing8.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | puppetized |
 | mac-v3-signing9.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | puppetized |
 | mac-v3-signing10.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
