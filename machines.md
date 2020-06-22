@@ -2,7 +2,7 @@
 |:------------------------------------------------|:-------------------|:----------------------------------|:---------------------|:-----------|
 | mac-v3-signing1.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
 | mac-v3-signing2.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker |    |
-| mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
+| mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | aki testing puppet |
 | mac-v3-signing5.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
 | mac-v3-signing6.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker |    |
 | mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | puppetized with py38 |
