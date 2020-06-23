@@ -15,4 +15,4 @@
 | tb-mac-v3-signing1.srv.releng.mdc1.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker |    |
 | tb-mac-v3-signing2.srv.releng.mdc2.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller |
 | dep-mac-v3-signing1.srv.releng.mdc1.mozilla.com | dep-signing-mac-v1 | fx/tb dep                         | /builds/dep1, /builds/dep2, /builds/tb-dep|  |
-| dep-mac-v3-signing2.srv.releng.mdc2.mozilla.com | dep-signing-mac-v1 | fx/tb dep                         | /builds/dep1, /builds/dep2, /builds/tb-dep|  |
+| dep-mac-v3-signing2.srv.releng.mdc2.mozilla.com | dep-signing-mac-v1 | fx/tb dep                         | /builds/dep1, /builds/dep2, /builds/tb-dep| aki puppetizing |
