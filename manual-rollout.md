@@ -1,6 +1,8 @@
 # Notarization rollout
 
-We're not quite ready with the ronin-puppet changes, so this is a list of manual steps.
+This is a list of manual steps to set scriptworkers up.
+
+2020.07.15: tb and fx prod should all be puppetized, except for initial secrets population, initial startup, and maintenance. Dep still requires these steps.
 
 Some of the secrets are in the releng passwords repo, `notarization-*`.
 
