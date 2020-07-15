@@ -5,6 +5,7 @@ For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action
 - As of 2020.04.15, this automatically puppetizes the machine. However, it's busted due to an issue around widevine?
 - As of 2020.04.20, widevine is fixed with [this commit](https://github.com/mozilla-platform-ops/ronin_puppet/pull/176/commits/07772225481fc5404de6efaf76406be9c010fe85) on the notarization-poller branch.
 - As of 2020.06.18, v3 `ronin_puppet` now works, with python 3.8. Details [here](https://bugzilla.mozilla.org/show_bug.cgi?id=1639352).
+- As of 2010.07.15, it looks like production puppet now works for poller and scriptworker, with python 3.8, for everything but the 4 secrets in `certs/` and starting up the launchctl services. Dep signing puppetization is currently [broken](https://bugzilla.mozilla.org/show_bug.cgi?id=1648845). Set these up [by hand](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout).
 
 This will create the following files:
 
@@ -23,6 +24,8 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 This is so that we can deploy them with puppet later, after secrets safety is assessed in more depth.
 
 ## dep
+
+**Note**: Dep signing puppetization is currently [broken](https://bugzilla.mozilla.org/show_bug.cgi?id=1648845). Set these up [by hand](https://github.com/mozilla-releng/scriptworker-scripts/wiki/manual-rollout).
 
 ### Requires
 * `widevine_dep.crt`
@@ -43,7 +46,7 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.depbld2.plist
 launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
 ```
 
-## Firefox Production
+## Firefox and Thunderbird Production
 
 ### Requires
 * `widevine_prod.crt`
@@ -57,40 +60,8 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
     * `ed25519_privkey` must have no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
 * `chown cltbld /builds/cltbld/certs/*`
 * `chmod 400 /builds/cltbld/certs/*`
-* add `mac_notarize_part_1` and `mac_notarize_part_3` to the 2 supported behaviors locations in `script_config.yaml`
-* update the access token in `scriptworker.yaml`
-* update the workerGroup in `scriptworker.yaml` to `mdc1` or `mdc2` as appropriate
-
-## Thunderbird production
-
-### Requires
-* `widevine_prod.crt`
-* `nightly-signing.keychain`
-* `release-signing.keychain`
-* `ed25519_privkey`
-
-### Steps
-
-* Copy all the above files to `/builds/cltbld/certs/`
-    * `ed25519_privkey` must have no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
-* `chown tbbld /builds/cltbld/certs/*`
-* `chmod 400 /builds/cltbld/certs/*`
-* add `mac_notarize_part_1` and `mac_notarize_part_3` to the 2 supported behaviors locations in `script_config.yaml`
-* update the access token in `scriptworker.yaml`
-* update the workerGroup in `scriptworker.yaml` to `mdc1` or `mdc2` as appropriate
-
-## Old puppetizing docs
-
-For puppetizing from Simon's env, try
-
-> /opt/puppetlabs/bin/puppet apply --modulepath=/private/etc/puppet/environments/sfraser/code/modules:/private/etc/puppet/environments/sfraser/r10k_modules/ --hiera_config=/private/etc/puppet/environments/production/code/hiera.yaml --logdest=console --detailed-exitcodes /private/etc/puppet/environments/sfraser/code/manifests/ 
-
-This might be:
 
 ```
-ENV=production
-/opt/puppetlabs/bin/puppet apply \
-  --modulepath=/private/etc/puppet/environments/$ENV/code/modules:/private/etc/puppet/environments/$ENV/code/r10k_modules/ \
---hiera_config=/private/etc/puppet/environments/production/code/hiera.yaml --logdest=console \
---detailed-exitcodes /private/etc/puppet/environments/$ENV/code/manifests/
+launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist
+launchctl load /Library/LaunchDaemons/org.mozilla.notarization_poller.poller.plist
 ```
