@@ -1,6 +1,8 @@
 # Notarization rollout
 
-We're not quite ready with the ronin-puppet changes, so this is a list of manual steps to add the notarization poller.
+2020.07.15: the ronin-puppet changes have landed. Please refer to https://github.com/mozilla-releng/scriptworker-scripts/wiki/Manual-Rollout-with-Puppet .
+
+The below are legacy instructions.
 
 Some of the secrets are in the releng passwords repo, `notarization-*`.
 
