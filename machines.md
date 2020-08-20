@@ -1,6 +1,6 @@
 |FQDN                                             | workerType         | Signing type(s)                   | Roots                | Notes      |
 |:------------------------------------------------|:-------------------|:----------------------------------|:---------------------|:-----------|
-| mac-v3-signing1.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
+| mac-v3-signing1.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |  aki puppetizing |
 | mac-v3-signing2.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker |    |
 | mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller |
 | mac-v3-signing5.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
