@@ -4,10 +4,10 @@
 | mac-v3-signing2.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller post-2020-layoffs |
 | mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller post-2020-layoffs |
 | mac-v3-signing5.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller post-2020-layoffs |
-| mac-v3-signing6.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | aki puppetizing; quarantined |
-| mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | aki puppetizing; quarantined |
-| mac-v3-signing8.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | aki puppetizing; quarantined |
-| mac-v3-signing9.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker | aki puppetizing; quarantined |
+| mac-v3-signing6.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller post-2020-layoffs |
+| mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller post-2020-layoffs |
+| mac-v3-signing8.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with py38 and poller post-2020-layoffs |
+| mac-v3-signing9.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker | puppetized with pye8 and poller post-2020-layoffs |
 | mac-v3-signing10.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
 | mac-v3-signing11.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
 | mac-v3-signing12.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization | /builds/scriptworker |            |
