@@ -1,6 +1,7 @@
 # mac todo
 
 - finish puppetizing all prod boxes
+  - just tb left
 - fix [dep puppet](https://bugzilla.mozilla.org/show_bug.cgi?id=1648845)
   - puppetize dep boxes
 - at some point, move 4 cert secrets into vault service, and use it from puppet
