@@ -12,18 +12,25 @@ For each of these, consider [quarantining the machine](https://firefox-ci-tc.ser
 
 On puppetized fx and tb prod boxes, scriptworker is running out of `/builds/scriptworker` and the poller is running out of `/builds/scriptworker/poller`. They share a single virtualenv in `/builds/scriptworker/virtualenv`.
 
+Scriptworker-scripts clones are in `/builds/scriptworker/virtualenv/src/*`, for `iscript`, `mozbuild`, `notarization-poller`, and `scriptworker-client`.
+
 Config files are at `/builds/scriptworker/script_config.yaml`, `/builds/scriptworker/scriptworker.yaml`, and `/builds/scriptworker/poller/poller.yaml`.
 
 Certs are in `/builds/scriptworker/certs`.
 
 ```
-# scriptworker / iscript / notarization_poller
+# scriptworker + iscript/poller python dependencies
 sudo -u cltbld -i
 cd /builds/scriptworker
 . virtualenv/bin/activate
 pip install ...
 
-# TODO scriptworker-scripts update
+# scriptworker-scripts dependencies
+sudo -u cltbld -i
+cd /builds/scriptworker/virtualenv/src/iscript
+git fetch -a origin
+git checkout REVISION_OR_BRANCH
+# Repeat for ../mozbuild, ../notarization-poller, ../scriptworker-client
 
 # restart scriptworker / iscript
 sudo -u root -i
@@ -40,6 +47,8 @@ As of this writing 2020.09.16, this is only the TB boxes, and only because :dhou
 
 Scriptworker is installed in `/builds/scriptworker`. Only some non-puppetized machines have pollers, but those are in `/builds/scriptworker/poller`. The virtualenv is in `/builds/scriptworker`.
 
+The scriptworker-scripts clone is in `/builds/scriptworker/scriptworker-scripts`.
+
 Config files are at `/builds/scriptworker/script_config.yaml`, `/builds/scriptworker/scriptworker.yaml`, and `/builds/scriptworker/poller/poller.yaml` if the poller is installed.
 
 Certs are in `/builds/scriptworker/` and `/home/cltbld`.
@@ -51,7 +60,12 @@ cd /builds/scriptworker
 . bin/activate
 pip install ...
 
-# TODO scriptworker-scripts update
+# scriptworker-scripts dependencies
+sudo -u cltbld -i
+cd /builds/scriptworker/scriptworker-scripts
+git fetch -a origin
+git checkout REVISION_OR_BRANCH
+# Or just `git pull` to get the latest, if we're currently on origin/master
 
 # restart scriptworker / iscript
 # look for SCREEN in processes.
