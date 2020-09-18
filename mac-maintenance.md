@@ -25,7 +25,7 @@ cd /builds/scriptworker
 . virtualenv/bin/activate
 pip install ...
 
-# scriptworker-scripts dependencies
+# scriptworker-scripts python modules
 sudo -u cltbld -i
 cd /builds/scriptworker/virtualenv/src/iscript
 git fetch -a origin
@@ -54,13 +54,13 @@ Config files are at `/builds/scriptworker/script_config.yaml`, `/builds/scriptwo
 Certs are in `/builds/scriptworker/` and `/home/cltbld`.
 
 ```
-# scriptworker / iscript / notarization_poller
+# scriptworker + iscript/poller python dependencies
 sudo -u cltbld -i
 cd /builds/scriptworker
 . bin/activate
 pip install ...
 
-# scriptworker-scripts dependencies
+# scriptworker-scripts python modules
 sudo -u cltbld -i
 cd /builds/scriptworker/scriptworker-scripts
 git fetch -a origin
@@ -90,9 +90,44 @@ cd /builds/scriptworker/poller
 
 As of this writing 2020.09.16, puppet is broken on dep boxes, so both dep boxes are manually set up and configured.
 
-Scriptworker is running out of `/builds/dep1`, `/builds/dep2`, and `/builds/tb-dep`.
+Scriptworker is running out of `/builds/dep1` (as `depbld1`), `/builds/dep2` (as `depbld2`), and `/builds/tb-dep` (as `tbbld`).
 
-TODO
+Scriptworker-scripts clones are in `scriptworker-scripts` in each of the above working directories.
+
+Config files are in `script_config.yaml` and `scriptworker.yaml` in each of the above working directories.
+
+There is no notarization for dep, so there are no notarization pollers.
+
+```
+# scriptworker + iscript python dependencies
+sudo -u depbld1 -i
+cd /builds/dep1
+. bin/activate
+pip install ...
+# Repeat for depbld2 + /builds/dep2, and tbbld + /builds/tb-dep
+
+# scriptworker-scripts python modules
+sudo -u depbld1 -i
+cd /builds/dep1/scriptworker-scripts
+git fetch -a origin
+git checkout REVISION_OR_BRANCH
+# Or just `git pull` to get the latest, if we're currently on origin/master
+# Repeat for depbld2 + /builds/dep2/scriptworker-scripts
+#        and tbbld + /builds/tb-dep/scriptworker-scripts
+
+# restart scriptworker / iscript
+# look for SCREEN in processes.
+ps -ef | grep -i screen
+# Kill that process if it doesn't belong to you.
+sudo kill PID
+
+# start scriptworker in screen.
+screen
+sudo -u depbld1 -i
+cd /builds/dep1
+bin/scriptworker script_config.yaml
+# Repeat for depbld2 + /builds/dep2, and tbbld + /builds/tb-dep
+```
 
 ## Wiping secrets
 
