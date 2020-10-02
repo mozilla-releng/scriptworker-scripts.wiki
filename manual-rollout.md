@@ -207,7 +207,7 @@ So we can use the xcode utilities
     cd ..
 
     cd $VENV_ROOT
-    pip install scriptworker
+    pip install scriptworker ptyprocess
 
     # widevine
     # assumes we've already scp'ed the repo up to /tmp
