@@ -125,7 +125,7 @@ Some of the secrets are in the releng passwords repo, `notarization-*`.
 
 ## fix python 3 ssl
 
-`sudo /Applications/Python\ 3.7/Install\ Certificates.command`
+`sudo /Applications/Python\ 3.8/Install\ Certificates.command`
 
 This will [fix the `SSL: CERIFICATE_VERIFY_FAILED` errors](https://stackoverflow.com/questions/40684543/how-to-make-python-use-ca-certificates-from-mac-os-truststore#comment89070798_42107877)
 
