@@ -172,7 +172,7 @@ So we can use the xcode utilities
         ```
 
 ## create virtualenv
-    ```
+    
     # These will be different per machine
     VENV_ROOT=/builds/dep1
     VENV_USER=depbld1
@@ -215,7 +215,7 @@ So we can use the xcode utilities
     cd widevine
     python setup.py develop
     cd ..
-    ```
+    
 
 ## start up (screen)
 
