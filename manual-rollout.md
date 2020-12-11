@@ -178,7 +178,7 @@ So we can use the xcode utilities
     VENV_USER=depbld1
 
     sudo mkdir -p $VENV_ROOT
-    sudo python3 -mvenv $VENV_ROOT
+    sudo python3 -mvenv --copies $VENV_ROOT
     sudo chown -R $VENV_USER $VENV_ROOT
     sudo su - $VENV_USER
 
@@ -187,6 +187,8 @@ So we can use the xcode utilities
 
     cd $VENV_ROOT
     . bin/activate
+
+    pip install scriptworker ptyprocess requests
 
     # install iscript
     git clone https://github.com/mozilla-releng/scriptworker-scripts
@@ -207,7 +209,6 @@ So we can use the xcode utilities
     cd ..
 
     cd $VENV_ROOT
-    pip install scriptworker ptyprocess
 
     # widevine
     # assumes we've already scp'ed the repo up to /tmp
@@ -215,7 +216,6 @@ So we can use the xcode utilities
     cd widevine
     python setup.py develop
     cd ..
-    
 
 ## start up (screen)
 
