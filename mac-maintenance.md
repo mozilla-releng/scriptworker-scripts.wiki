@@ -125,7 +125,7 @@ sudo kill PID
 screen
 sudo -u depbld1 -i
 cd /builds/dep1
-bin/scriptworker script_config.yaml
+bin/scriptworker scriptworker.yaml
 # Repeat for depbld2 + /builds/dep2, and tbbld + /builds/tb-dep
 ```
 
