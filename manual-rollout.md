@@ -217,6 +217,19 @@ So we can use the xcode utilities
     python setup.py develop
     cd ..
 
+## create configs and startup script
+You'll need:
+* scriptworker.yaml
+* script_config.yaml
+* scriptworker_wrapper.sh:
+```
+#!/bin/bash
+
+set +e
+
+source /builds/scriptworker/virtualenv/bin/activate
+/builds/scriptworker/virtualenv/bin/scriptworker /builds/scriptworker/scriptworker.yaml
+```
 ## start up (screen)
 
 In screen,
