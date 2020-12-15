@@ -34,11 +34,11 @@ git checkout REVISION_OR_BRANCH
 
 # restart scriptworker / iscript
 sudo -u root -i
-launchctl stop org.mozilla.scriptworker && launctl start org.mozilla.scriptworker
+launchctl stop org.mozilla.scriptworker && launchctl start org.mozilla.scriptworker
 
 # restart notarization_poller
 sudo -u root -i
-launchctl stop org.mozilla.notarization_poller && launctl start org.mozilla.notarization_poller
+launchctl stop org.mozilla.notarization_poller && launchctl start org.mozilla.notarization_poller
 ```
 
 ### Prod, non-puppetized
