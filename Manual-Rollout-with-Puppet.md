@@ -58,8 +58,8 @@ launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
 
 * Copy all the above files to `/builds/cltbld/certs/`
     * `ed25519_privkey` must have no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
-* `chown cltbld /builds/cltbld/certs/*`
-* `chmod 400 /builds/cltbld/certs/*`
+* `chown cltbld /builds/scriptworker/certs/*`
+* `chmod 400 /builds/scriptworker/certs/*`
 
 ```
 launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist
