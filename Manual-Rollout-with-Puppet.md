@@ -34,10 +34,12 @@ This is so that we can deploy them with puppet later, after secrets safety is as
 ### Steps
 
 ```
-for username in depbld1 depbld2 tbbld; do 
-  cp widevine_dep.crt /builds/${username}/certs/
-  cp dep-signing.keychain /builds/${username}/certs/
-  chown ${user} /builds/${username}/certs/* 
+for info in "depbld1:dep1" "depbld2:dep2" "tbbld:tb-dep"; do 
+  username=$(echo $info | cut -f1 -d:)
+  dir=$(echo $info | cut -f2 -d:)
+  cp widevine_dep.crt /builds/${dir}/certs/
+  cp dep-signing.keychain /builds/${dir}/certs/
+  chown ${username} /builds/${dir}/certs/* 
 done
 ```
 ```
