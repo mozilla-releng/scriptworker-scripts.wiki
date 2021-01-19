@@ -4,9 +4,9 @@
 | mac-v3-signing2.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | puppetized with py38 and poller post-2020-layoffs, quarantined for adhoc mac signing |
 | mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   |  |
 | mac-v3-signing5.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   |  |
-| mac-v3-signing6.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | puppetized with py38 and poller post-2020-layoffs |
-| mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | puppetized with py38 and poller post-2020-layoffs |
-| mac-v3-signing8.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | puppetized with py38 and poller post-2020-layoffs |
+| mac-v3-signing6.srv.releng.mdc2.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   | puppetized with py38 and poller post-2020-layoffs |
+| mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   | puppetized with py38 and poller post-2020-layoffs |
+| mac-v3-signing8.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   | puppetized with py38 and poller post-2020-layoffs |
 | mac-v3-signing9.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | puppetized with py38 and poller post-2020-layoffs |
 | mac-v3-signing10.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | quarantined for [mdc2->mdc1 move](https://bugzilla.mozilla.org/show_bug.cgi?id=1662885) |
 | mac-v3-signing11.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | puppetized with py38 and poller post-2020-layoffs |
