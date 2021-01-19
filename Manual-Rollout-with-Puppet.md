@@ -50,5 +50,7 @@ done
 * Copy all the above files to `/builds/scriptworker/certs/`
     * The simplest way to do this is to tar up this directory from an existing scriptworker of the same type
     * `ed25519_privkey` must have no EOL. If you create it by editing it, make sure to `perl -pi -e 'chomp if eof' ed25519_privkey`
-* `chown cltbld /builds/scriptworker/certs/*`
-* `chmod 400 /builds/scriptworker/certs/*`
+```
+chown cltbld /builds/scriptworker/certs/*
+chmod 400 /builds/scriptworker/certs/*
+```
