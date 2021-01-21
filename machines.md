@@ -10,7 +10,7 @@
 | mac-v3-signing9.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   |  |
 | mac-v3-signing11.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   |  |
 | mac-v3-signing12.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   |  |
-| mac-v3-signing13.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   | |
+| mac-v3-signing13.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   | quarantined for bhearsum to work on https://jira.mozilla.com/browse/RELENG-229 |
 | tb-mac-v3-signing1.srv.releng.mdc1.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   | |
 | tb-mac-v3-signing2.srv.releng.mdc2.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | 2021-01-19   | |
 | dep-mac-v3-signing1.srv.releng.mdc1.mozilla.com | dep-signing-mac-v1 | fx/tb dep                                 | /builds/{dep1,dep2,tb-dep} | 2021-01-19   | | 
