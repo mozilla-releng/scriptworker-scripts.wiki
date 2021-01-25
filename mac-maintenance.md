@@ -49,7 +49,12 @@ git clone https://github.com/mozilla-platform-ops/ronin_puppet/ ronin_puppet
 cd ronin_puppet
 mkdir -p data/secrets
 cp ~/vault.yml data/secrets/vault.yaml
-# TODO: create nodes.pp
+FQDN=$(hostname)
+cat <<EOF > manifests/nodes/nodes.pp
+node '${FQDN}' {
+    include ::roles_profiles::roles::${ROLE}
+}
+EOF
 cd /
 puppet apply --modulepath=/var/root/ronin_puppet/modules/:/var/root/ronin_puppet/r10k_modules/ --hiera_config=/var/root/ronin_puppet/hiera.yaml --logdest=console /var/root/ronin_puppet/manifests
 ```
