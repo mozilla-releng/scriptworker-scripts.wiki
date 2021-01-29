@@ -48,7 +48,7 @@ cd ~
 git clone https://github.com/mozilla-platform-ops/ronin_puppet/ ronin_puppet
 cd ronin_puppet
 mkdir -p data/secrets
-cp ~/vault.yml data/secrets/vault.yaml
+cp ~/vault.yaml data/secrets/vault.yaml
 FQDN=$(hostname)
 cat <<EOF > manifests/nodes/nodes.pp
 node '${FQDN}' {
