@@ -52,7 +52,7 @@ cp ~/vault.yaml data/secrets/vault.yaml
 FQDN=$(hostname)
 cat <<EOF > manifests/nodes/nodes.pp
 node '${FQDN}' {
-    include ::roles_profiles::roles::${ROLE}
+    include ::roles_profiles::roles::mac_v3_signing
 }
 EOF
 cd /
