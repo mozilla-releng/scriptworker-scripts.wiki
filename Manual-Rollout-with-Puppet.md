@@ -15,6 +15,18 @@ This will create the following files:
 
 It's missing the `/etc/puppet` directory.
 
+# Running puppet without imaging
+
+```
+sudo -u root -i
+cd ~/ronin_puppet
+git pull
+# Puppet will break if you remain cd'ed in root's home dir
+cd /
+puppet apply --modulepath=/var/root/ronin_puppet/modules/:/var/root/ronin_puppet/r10k_modules/ --hiera_config=/var/root/ronin_puppet/hiera.yaml --logdest=console --noop /var/root/ronin_puppet/manifests
+# Then repeat without --noop
+```
+
 # Notarization rollout
 
 [Ronin Puppet](https://github.com/mozilla-platform-ops/ronin_puppet) doesn't have all of our secrets, so after a machine is deployed we need to manually perform a few steps. The easiest way to get the secrets is to pull them from an existing signing machine. Failing that, you will likely need to dig into offline backups.
