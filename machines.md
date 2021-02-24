@@ -15,5 +15,7 @@
 | mac-v3-signing15.srv.releng.mdc2.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-02-22   | 2021-02-22 | |
 | tb-mac-v3-signing1.srv.releng.mdc1.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | ???   | 2021-02-23 | |
 | tb-mac-v3-signing2.srv.releng.mdc2.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | ???   | 2021-02-23 | |
+| tb-mac-v3-signing3.srv.releng.mdc1.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | 2021-02-23   | 2021-02-23 | |
 | dep-mac-v3-signing1.srv.releng.mdc1.mozilla.com | dep-signing-mac-v1 | fx/tb dep                                 | /builds/{dep1,dep2,tb-dep} | ???   | 2021-02-23 | |
 | dep-mac-v3-signing2.srv.releng.mdc2.mozilla.com | dep-signing-mac-v1 | fx/tb dep                                 | /builds/{dep1,dep2,tb-dep} | ???   | 2021-02-23 | |
+| dep-mac-v3-signing3.srv.releng.mdc1.mozilla.com | dep-signing-mac-v1 | fx/tb dep                                 | /builds/{dep1,dep2,tb-dep} | 2021-02-23   | 2021-02-23 | |
