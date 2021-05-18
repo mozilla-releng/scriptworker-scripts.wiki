@@ -1,5 +1,5 @@
 |FQDN                                             | workerType         | Signing type(s)                           | Roots                      | Last Reimage | Notes      |
-|:------------------------------------------------|:-------------------|:------------------------------------------|:---------------------------|:-------------|:-------------|:-----------|
+|:------------------------------------------------|:-------------------|:------------------------------------------|:---------------------------|:-------------|:-----------|
 | mac-v3-signing1.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | ???          | puppetized with py38 and poller post-2020-layoffs, quarantined for mozilla vpn signing (bhearsum/aki) |
 | mac-v3-signing2.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-17 | aki reimaging |
 | mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-04 | |
