@@ -36,6 +36,15 @@ cd /builds/scriptworker
 . virtualenv/bin/activate
 ```
 
+### Install your changes
+
+```
+# Clean out the old installation of iscript
+pip uninstall iscript
+# Substitute <user> and <branch> to point at the code you want to test
+pip install git+https://github.com/<user>/scriptworker-scripts.git@<branch>#subdirectory=iscript
+```
+
 ### Populate the work dir, test
 
 Find a green [notarization-part-1 task](https://treeherder.mozilla.org/jobs?repo=mozilla-central&searchStr=notarization-part-1). Copy its taskId (click, lower left).
@@ -66,6 +75,11 @@ We're now fairly confident that pushing the revision of `master` that you just t
 rm -rf work artifacts
 # Exit cltbld
 exit
+
+# Re-create the virtualenv if you modified it
+rm -rf virtualenv
+sudo /usr/local/bin/run-puppet.sh
+
 # Reenable periodic puppet
 sudo launchctl load /Library/LaunchDaemons/com.mozilla.periodic.plist
 ```
