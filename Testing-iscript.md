@@ -73,8 +73,6 @@ We're now fairly confident that pushing the revision of `master` that you just t
 # leaving `work` dirty will break the next task that runs on this mac
 #     until we fix https://github.com/mozilla-releng/scriptworker/issues/487
 rm -rf work artifacts
-# Exit cltbld
-exit
 
 # Re-create the virtualenv if you modified it
 rm -rf virtualenv
@@ -82,6 +80,9 @@ sudo /usr/local/bin/run-puppet.sh
 
 # Reenable periodic puppet
 sudo launchctl load /Library/LaunchDaemons/com.mozilla.periodic.plist
+
+# Exit cltbld
+exit
 ```
 
 - un-quarantine the mac signer + poller
