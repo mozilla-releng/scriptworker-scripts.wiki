@@ -52,9 +52,8 @@ Find a green [notarization-part-1 task](https://treeherder.mozilla.org/jobs?repo
 ```
 # Same cltbld shell as above
 TASK_ID=<populate with the above taskId>
-rmdir work
 # create ./work/ with task.json and upstreamArtifacts
-create_test_workdir -- $TASK_ID
+create_test_workdir --overwrite -- $TASK_ID
 # edit work/task.json to replace the behavior mac_notarize_part_1 with mac_notarize
 vi work/task.json
 # then test:
