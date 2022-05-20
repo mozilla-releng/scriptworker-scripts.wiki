@@ -15,5 +15,5 @@
 | mac-v3-signing20.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | MozillaVPN adhoc signing                  | /builds/scriptworker       | 2021-05-17 | 2022-01-18 :hneiva MozillaVPN adhoc signing  |
 | tb-mac-v3-signing1.srv.releng.mdc1.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | 2022-04-11 | |
 | tb-mac-v3-signing3.srv.releng.mdc1.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-17 | |
-| dep-mac-v3-signing1.srv.releng.mdc1.mozilla.com | dep-signing-mac-v1 | fx/tb dep                                 | /builds/{dep1,dep2,tb-dep} | 2021-05-17 | |
+| dep-mac-v3-signing1.srv.releng.mdc1.mozilla.com | dep-signing-mac-v1 | fx/tb dep                                 | /builds/{dep1,dep2,tb-dep} | 2021-05-17 | 2022-05-20 :hneiva investigating puppet issue |
 | dep-mac-v3-signing3.srv.releng.mdc1.mozilla.com | dep-signing-mac-v1 | fx/tb dep                                 | /builds/{dep1,dep2,tb-dep} | 2021-05-17 | |
