@@ -9,7 +9,7 @@
 | mac-v3-signing14.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-06 | |
 | mac-v3-signing15.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-06 | |
 | mac-v3-signing16.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-06 | |
-| mac-v3-signing17.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-17 | 2022-06-07 :hneiva testing dep VPN puppetization |
+| mac-v3-signing17.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-06-10 | |
 | mac-v3-signing18.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-17 | 2022-05-18 :hneiva testing VPN puppetization |
 | mac-v3-signing19.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | vpn                                       | /builds/scriptworker       | 2022-03-03 | 2022-02-25 :hneiva using for VPN Mac signing |
 | mac-v3-signing20.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | MozillaVPN adhoc signing                  | /builds/scriptworker       | 2021-05-17 | 2022-01-18 :hneiva MozillaVPN adhoc signing  |
