@@ -10,7 +10,20 @@ These instructions assume you have ssh access to the mac signers, and the mac is
 - SSH into the mac.
 - Disable the periodic puppet daemon:
 
+    ```
     sudo launchctl unload /Library/LaunchDaemons/com.mozilla.periodic.plist
+    ```
+
+- Disable the workers: (note the file names may be different)
+
+    ```
+    sudo launchctl unload /Library/LaunchDaemons/org.mozilla.notarization_poller.poller.plist
+    sudo launchctl unload /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist
+
+    # Check running mozilla services
+    sudo launchctl list | grep mozilla
+    ```
+
 
 ## Puppetize
 
