@@ -1,6 +1,6 @@
 |FQDN                                             | workerType         | Signing type(s)                           | Roots                      | Last Reimage | Notes      |
 |:------------------------------------------------|:-------------------|:------------------------------------------|:---------------------------|:-------------|:-----------|
-| mac-v3-signing1.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-04-21 | 2022-12-13 hneiva using to test code requirement changes |
+| mac-v3-signing1.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-04-21 | |
 | mac-v3-signing2.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-17 | |
 | mac-v3-signing3.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-03-03 | |
 | mac-v3-signing7.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-04-11 | |
