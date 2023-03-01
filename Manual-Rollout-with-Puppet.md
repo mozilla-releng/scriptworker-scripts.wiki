@@ -1,6 +1,6 @@
 # Imaging and puppetizing
 
-For imaging, see [this page](https://mana.mozilla.org/wiki/pages/viewpage.action?pageId=34014655).
+For imaging, see [this page](https://mozilla-hub.atlassian.net/l/cp/Ff02hNUw).
 
 - As of 2020.04.15, this automatically puppetizes the machine. However, it's busted due to an issue around widevine?
 - As of 2020.04.20, widevine is fixed with [this commit](https://github.com/mozilla-platform-ops/ronin_puppet/pull/176/commits/07772225481fc5404de6efaf76406be9c010fe85) on the notarization-poller branch.
