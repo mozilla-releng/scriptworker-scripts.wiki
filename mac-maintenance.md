@@ -30,9 +30,8 @@ Both of these are documented below.
 Dependencies are hash pinned in Puppet (todo, add link). To update these, you must create a PR to the [ronin_puppet repo](https://github.com/mozilla-platform-ops/ronin_puppet/) as follows:
 ```
 cd ronin_puppet/modules/signing_worker/files
-# choose which worker type(s) you will update: ff-prod, tb-prod, dep
-# run this script for each one that needs to be updated
-bash update-requirements.sh dep > requirements.dep.txt
+# Run the following script to update all requirements.txt files
+./update-requirements.py
 ```
 
 Then commit the changes and create a PR.
