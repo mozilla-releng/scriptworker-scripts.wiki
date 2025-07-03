@@ -9,7 +9,7 @@
 | mac-v3-signing14.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-06 | |
 | mac-v3-signing15.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-06 | |
 | mac-v3-signing16.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2021-05-06 | |
-| mac-v3-signing17.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-06-10 | 2022-07-07 :hneiva using for rcodesign |
+| mac-v3-signing17.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-06-10 | :hneiva using for dev and testing |
 | mac-v3-signing19.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-07-27 | |
 | mac-v3-signing20.srv.releng.mdc1.mozilla.com    | signing-mac-v1     | adhoc signing, notarization               | /builds/scriptworker       | 2021-05-17 | 2022-01-18 Adhoc signing - DO NOT RUN PUPPET |
 | tb-mac-v3-signing1.srv.releng.mdc1.mozilla.com  | tb-signing-mac-v1  | tb nightly, release, notarization, poller | /builds/scriptworker       | 2022-04-11 | |
