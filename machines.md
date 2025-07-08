@@ -1,7 +1,7 @@
 ## Current M2 Mac Signers
 
 |FQDN                                                     | Last Reimage | Notes      |
-|:--------------------------------------------------------|:-------------------|:-------------|:-----------|
+|:--------------------------------------------------------|:-------------|:-----------|
 | dep-mac-v4-signing01.srv.releng.mdc1.mozilla.com        | 2025-04-26   | |
 | dep-mac-v4-signing02.srv.releng.mdc1.mozilla.com        | 2025-04-26   | |
 | fx-mac-v4-signing01.srv.releng.mdc1.mozilla.com         | 2025-04-26   | |
