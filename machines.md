@@ -1,3 +1,22 @@
+## Current M2 Mac Signers
+
+|FQDN                                                     | Last Reimage | Notes      |
+|:--------------------------------------------------------|:-------------------|:-------------|:-----------|
+| dep-mac-v4-signing01.srv.releng.mdc1.mozilla.com        | 2025-04-26   | |
+| dep-mac-v4-signing02.srv.releng.mdc1.mozilla.com        | 2025-04-26   | |
+| fx-mac-v4-signing01.srv.releng.mdc1.mozilla.com         | 2025-04-26   | |
+| fx-mac-v4-signing02.srv.releng.mdc1.mozilla.com         | 2025-04-26   | |
+| fx-mac-v4-signing03.srv.releng.mdc1.mozilla.com         | 2025-04-26   | |
+| fx-mac-v4-signing04.srv.releng.mdc1.mozilla.com         | 2025-04-26   | |
+| tb-mac-v4-signing01.srv.releng.mdc1.mozilla.com         | 2025-04-26   | |
+| tb-mac-v4-signing02.srv.releng.mdc1.mozilla.com         | 2025-04-26   | |
+| vpn-mac-v4-signing01.srv.releng.mdc1.mozilla.com        | 2025-04-26   | |
+| adhoc-mac-v4-signing01.srv.releng.mdc1.mozilla.com      | 2025-04-26   | |
+
+_________________
+
+## Old mac signers (still working)
+
 |FQDN                                             | workerType         | Signing type(s)                           | Roots                      | Last Reimage | Notes      |
 |:------------------------------------------------|:-------------------|:------------------------------------------|:---------------------------|:-------------|:-----------|
 | mac-v3-signing1.srv.releng.mdc1.mozilla.com     | signing-mac-v1     | fx nightly, release, notarization, poller | /builds/scriptworker       | 2022-04-21 | |
