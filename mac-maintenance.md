@@ -1,101 +1,117 @@
 # Mac Maintenance
 
-These are the manual steps to maintain the macs. Until we [fully automate setup and maintenance](mac-todo.md), we need to ssh into each mac to do maintenance.
+This document describes the manual steps required to maintain the Mac signers.  
+Until we [fully automate setup and maintenance](mac-todo.md), maintenance must be performed by SSHing into each Mac.
 
-The list of machines is [here](machines.md). Please keep the statuses updated on that page.
+The list of available machines can be found [here](machines.md). Please keep the machine statuses up to date on that page.
 
-For each of these, consider [quarantining the machine](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-prov-v1/worker-types/) before performing maintenance. Don't forget the notarization poller worker on the non-dep workers!
+Before performing maintenance, consider [quarantining the machine](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-prov-v1/worker-types/) to prevent jobs from being scheduled on it.
 
-## SSHing into the macs
+Scriptworkers are currently installed to `/usr/local/builds`. See `modules/roles_profiles/manifests/profiles/mac_v3_signing.pp` for more information.
 
-We now have duo set up on the macs themselves, rather than using a jumphost. You will need to be added to the duo allowlist to ssh to the mac signers to ssh to them.
+---
 
-If you had the jumphost enabled, remove all mentions of the `rejh` hosts from your `.ssh/config`.
-If you want to cache your duo setup for 10min per host, you can add this to your `.ssh/config`:
+## SSH Access
 
-    Host mac-v3-signing* tb-mac-v3-signing* dep-mac-v3-signing*
-        ControlMaster auto
-        ControlPath ~/.ssh/ssh-%C
-        ControlPersist 10m
+We use **Duo** for authentication on the Mac signers.
+To access a Mac via SSH, your account must be added to the Duo allowlist.
 
-## Updating python packages
-There's three steps here:
-1) Update the [ronin_puppet repo](https://github.com/mozilla-platform-ops/ronin_puppet/) with the changes.
-2) Merge the changes into the `production-mac-signing` branch.
+If you’d like to cache your ssh authentication for 10 minutes per host, add the following to your `~/.ssh/config`:
 
-Both of these are documented below.
-
-### Step 1: Creating the PR
-#### Dependency changes
-Dependencies are hash pinned in Puppet (todo, add link). To update these, you must create a PR to the [ronin_puppet repo](https://github.com/mozilla-platform-ops/ronin_puppet/) as follows:
 ```
-cd ronin_puppet/modules/signing_worker/files
-# Run the following script to update all requirements.txt files
-./update-requirements.py
+Host dep-mac-v4-signing* adhoc-mac-v4-signing* fx-mac-v4-signing* tb-mac-v4-signing* vpn-mac-v4-signing*
+    ControlMaster auto
+    ControlPath ~/.ssh/ssh-%C
+    ControlPersist 10m
 ```
 
-Then commit the changes and create a PR.
-.
+---
 
-#### Updating scriptworker or scriptworker-scripts
-These repositories are revision pinned for each worker type in the [scriptworker_config section of common.yaml](https://github.com/mozilla-platform-ops/ronin_puppet/blob/master/data/common.yaml). Update them and create a ronin-puppet PR to change them.
+## Updating Python Packages
 
-#### Updating the widevine repository
-This repository is _not_ revision pinned, but is also not updated automatically. To pick up changes to it, update that repository, and then delete the widevine directory on the signing workers, eg:
+To update Python packages on the Mac signers:
+
+1. In the [ronin_puppet repository](https://github.com/mozilla-platform-ops/ronin_puppet/), run:
+
+   ```bash
+   data/update-scriptworker-revisions.py
+   ```
+
+   This updates the workers to point to the latest `scriptworker-scripts` master revision.
+
+2. Create a pull request and merge it into the `master` branch.
+
+3. After merging, push `master` to the `macos-signer-latest` branch:
+
+   ```bash
+   git fetch && git push origin origin/master:macos-signer-latest
+   ```
+
+4. The Mac signers automatically self-update every 15 minutes based on the `macos-signer-latest` branch.
+
+---
+
+## Updating the Widevine Repository
+
+The Widevine repository is **not revision-pinned** and **is not updated automatically**.
+To update it manually:
+
+1. Update the Widevine repository.
+
+2. Remove the existing Widevine directory on the signing workers:
+
+   ```bash
+   # ff-prod or tb-prod
+   rm -rf /usr/local/builds/scriptworker/widevine
+
+   # dep environments
+   rm -rf /usr/local/builds/{dep1,dep2,tb-dep,etc}/widevine
+   ```
+
+3. When you run Puppet (see below), it will repopulate and reinstall Widevine with the latest code.
+
+---
+
+## Pausing Periodic Puppet
+
+If you’re performing maintenance on a Mac (remember to **quarantine it first!**), you may want to temporarily disable periodic Puppet runs.
+
+You can do this in one of two ways:
+
+* Modify `/usr/local/bin/periodic-puppet.sh` to exit early before running Puppet.
+* Unload the `com.mozilla.periodic.plist` LaunchDaemon (see below).
+
+> Ensure Puppet is not already running before unloading it, otherwise it may revert your changes.
+
+### Unloading Agents and Puppet
+
+There are two types of LaunchDaemons on the signers:
+
+1. **Puppet periodic daemon:** `/Library/LaunchDaemons/com.mozilla.periodic.plist`
+2. **Scriptworker daemons:** `/Library/LaunchDaemons/org.mozilla.scriptworker.*.plist`
+
+To unload the Puppet periodic daemon:
+
+```bash
+launchctl unload /Library/LaunchDaemons/com.mozilla.periodic.plist
 ```
-# ff-prod or tb-prod
-rm -rf /builds/scriptworker/widevine
-# dep
-rm -rf /builds/{dep1,dep2,tb-dep}/widevine
+
+To unload all Scriptworker daemons:
+
+```bash
+for d in /Library/LaunchDaemons/org.mozilla.scriptworker.*.plist; do launchctl unload "$d"; done
 ```
 
-When you run Puppet (see below), it will repopulate and reinstall widevine with the latest code.
+---
 
-### Step 2: Merge ronin-puppet to production-mac-signing
+## Wiping Secrets
 
-First, be careful! If a change has landed that breaks puppet badly enough, it's possible to brick the entire pool with a merge. Inspect the changes. If unsure, it's safest to either cherry pick your changes, or reimage a machine to make sure that the `master` branch will puppetize into a working mac signer.
+Secrets must be wiped whenever a machine is being moved, repurposed, or retired — or if there’s any chance it may have been compromised.
 
-Second, if you merge changes into the ronin-puppet `production-mac-signing` branch, the mac signers will pick that up within a half hour or so.
+Secrets are stored in the `certs/` directory inside the scriptworker install location.
 
-#### Pausing periodic puppet
+When wiping secrets, remove the following files (using `rm -P` to securely overwrite them):
 
-If you're working on a mac (did you quarantine it and its notarization poller?), you may want to disable periodic puppet. Either change `/usr/local/bin/periodic-puppet.sh` to exit out before puppetizing, or unload the `com.mozilla.periodic.plist` launch daemon. (Make sure puppet isn't running while you're doing this, otherwise it may undo what you just did.)
-
-## Wiping secrets
-
-Wipe secrets if someone may gain access to the box: when moving the machine or retiring the machine.
-
-When wiping secrets, you want to nuke `ed25519_privkey` (prod only), `*.keychain`, and `widevine*.crt`. Use `rm -P` to overwrite them multiple times.
-
-## Obsolete instructions
-
-### Running puppet
-
-As root on each signing worker:
-```
-cd ~
-git clone https://github.com/mozilla-platform-ops/ronin_puppet/ ronin_puppet
-cd ronin_puppet
-mkdir -p data/secrets
-cp ~/vault.yaml data/secrets/vault.yaml
-FQDN=$(hostname)
-cat <<EOF > manifests/nodes/nodes.pp
-node '${FQDN}' {
-    include ::roles_profiles::roles::mac_v3_signing
-}
-EOF
-cd /
-puppet apply --modulepath=/var/root/ronin_puppet/modules/:/var/root/ronin_puppet/r10k_modules/ --hiera_config=/var/root/ronin_puppet/hiera.yaml --logdest=console /var/root/ronin_puppet/manifests
-```
-
-### restarting the daemos
-As root on the signing worker:
-```
-# for ff-prod or tb-prod
-launchctl unload /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist && launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.cltbld.plist
-launchctl unload /Library/LaunchDaemons/org.mozilla.notarization_poller.poller.plist && launchctl load /Library/LaunchDaemons/org.mozilla.notarization_poller.poller.plist
-# for dep
-launchctl unload /Library/LaunchDaemons/org.mozilla.scriptworker.depbld1.plist && launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.depbld1.plist
-launchctl unload /Library/LaunchDaemons/org.mozilla.scriptworker.depbld2.plist && launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.depbld2.plist
-launchctl unload /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist && launchctl load /Library/LaunchDaemons/org.mozilla.scriptworker.tbbld.plist
-```
+* `ed25519_privkey` (production only)
+* `*.keychain`
+* `widevine*.crt`
