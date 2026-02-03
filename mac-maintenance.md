@@ -115,3 +115,15 @@ When wiping secrets, remove the following files (using `rm -P` to securely overw
 * `ed25519_privkey` (production only)
 * `*.keychain`
 * `widevine*.crt`
+
+---
+
+## Provisioning Profiles
+
+Some apps require Apple provisioning profiles to be installed manually on the mac signers. These profiles may need periodic updates—for example, when signing certificates are re-issued or when app entitlements change.
+
+At the time of writing, the provisioning profile path is **hardcoded** in the signing code to the `./provisionprofiles` directory. See the reference in [hardened_sign.py](https://github.com/mozilla-releng/scriptworker-scripts/blob/362ebb5292276a6d3acd4a93e4f0a27c43f297c3/iscript/src/iscript/hardened_sign.py#L121-L122)
+
+The authoritative list of provisioning profiles is managed in [AppStoreConnect - Developer Profiles](https://developer.apple.com/account/resources/profiles/list)
+
+When updating or rotating provisioning profiles, ensure the new profiles are deployed to the mac signers and placed in the expected directory.
