@@ -1,15 +1,38 @@
 # Mac Maintenance
 
 This document describes the manual steps required to maintain the Mac signers.  
-Until we [fully automate setup and maintenance](mac-todo.md), maintenance must be performed by SSHing into each Mac.
 
 The list of available machines can be found [here](machines.md). Please keep the machine statuses up to date on that page.
 
 Before performing maintenance, consider [quarantining the machine](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-prov-v1/worker-types/) to prevent jobs from being scheduled on it.
 
-Scriptworkers are currently installed to `/usr/local/builds`. See `modules/roles_profiles/manifests/profiles/mac_v3_signing.pp` for more information.
+Scriptworkers are currently installed to `/usr/local/builds`. See `modules/roles_profiles/manifests/profiles/mac_v3_signing.pp` in the [ronin_puppet repo](https://github.com/mozilla-platform-ops/ronin_puppet/blob/master/modules/roles_profiles/manifests/profiles/mac_v3_signing.pp) for more information.
 
 ---
+
+## Deploying scriptworker updates
+
+When `iscript` is updated, update the Puppet configuration so the mac signers use the new commit from the `scriptworker-scripts` repository.
+
+1. Check out the `ronin_puppet` [repository](https://github.com/mozilla-platform-ops/ronin_puppet).
+
+2. Run the revision update script:
+   ```bash
+   ./data/update-scriptworker-revisions.py
+   ```
+
+3. Review the changes and confirm that the relevant scriptworker revision now points to the expected `scriptworker-scripts` commit.
+
+4. Commit the changes and open a pull request against `master`.
+
+5. After the pull request is merged to master, update the macos-signer-latest branch:
+   ```bash
+   git fetch origin
+   git push origin/master:macos-signer-latest
+   ```
+
+6. No manual worker intervention is required. After `macos-signer-latest` is updated, the workers will pick up the change automatically during their next self-update check, which runs every 15 minutes.
+
 
 ## SSH Access
 
