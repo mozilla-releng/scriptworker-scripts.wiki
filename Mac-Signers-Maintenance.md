@@ -12,7 +12,7 @@ Scriptworkers are currently installed to `/usr/local/builds`. See `modules/roles
 
 ## Deploying scriptworker updates
 
-When `iscript` is updated, update the Puppet configuration so the mac signers use the new commit from the `scriptworker-scripts` repository.
+Deploying `iscript` code changes and updating the workers' Python packages use the **same procedure**: bump the pinned `scriptworker-scripts` revision so the mac signers pull the new commit. The `data/update-scriptworker-revisions.py` script rewrites the `scriptworker_scripts_revision` key in `data/common.yaml` to point at the latest `scriptworker-scripts` `master` commit.
 
 1. Check out the `ronin_puppet` [repository](https://github.com/mozilla-platform-ops/ronin_puppet).
 
@@ -21,17 +21,17 @@ When `iscript` is updated, update the Puppet configuration so the mac signers us
    ./data/update-scriptworker-revisions.py
    ```
 
-3. Review the changes and confirm that the relevant scriptworker revision now points to the expected `scriptworker-scripts` commit.
+3. Review the changes and confirm that `scriptworker_scripts_revision` now points to the expected `scriptworker-scripts` commit.
 
 4. Commit the changes and open a pull request against `master`.
 
-5. After the pull request is merged to master, update the macos-signer-latest branch:
+5. After the pull request is merged, update the `macos-signer-latest` branch:
    ```bash
    git fetch origin
-   git push origin/master:macos-signer-latest
+   git push origin origin/master:macos-signer-latest
    ```
 
-6. No manual worker intervention is required. After `macos-signer-latest` is updated, the workers will pick up the change automatically during their next self-update check, which runs every 15 minutes.
+6. No manual worker intervention is required. After `macos-signer-latest` is updated, the workers pick up the change automatically during their next self-update check, which runs every 15 minutes.
 
 
 ## SSH Access
@@ -47,30 +47,6 @@ Host dep-mac-v4-signing* adhoc-mac-v4-signing* fx-mac-v4-signing* tb-mac-v4-sign
     ControlPath ~/.ssh/ssh-%C
     ControlPersist 10m
 ```
-
----
-
-## Updating Python Packages
-
-To update Python packages on the Mac signers:
-
-1. In the [ronin_puppet repository](https://github.com/mozilla-platform-ops/ronin_puppet/), run:
-
-   ```bash
-   data/update-scriptworker-revisions.py
-   ```
-
-   This updates the workers to point to the latest `scriptworker-scripts` master revision.
-
-2. Create a pull request and merge it into the `master` branch.
-
-3. After merging, push `master` to the `macos-signer-latest` branch:
-
-   ```bash
-   git fetch && git push origin origin/master:macos-signer-latest
-   ```
-
-4. The Mac signers automatically self-update every 15 minutes based on the `macos-signer-latest` branch.
 
 ---
 
